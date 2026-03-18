@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événements — Vase d'Honneur</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+:root {
+  --or: #c9a84c;
+  --or-vif: #e8c96a;
+  --or-pale: rgba(201,168,76,0.13);
+  --vn: #061a10;
+  --vf: #0a2818;
+  --vm: #0f3d20;
+  --vc: #1a5c30;
+  --cr: #f5f0e8;
+  --gd: rgba(245,240,232,0.7);
+  --r: 14px;
+  --sh: 0 8px 40px rgba(0,0,0,0.45);
+  --sho: 0 0 35px rgba(201,168,76,0.3);
+  --t: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { overflow-x:hidden; width:100%; font-family:'Jost',sans-serif; background:#061a10; color:#f5f0e8; overflow-x:hidden; line-height:1.7; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:#061a10; }
+::-webkit-scrollbar-thumb { background:#c9a84c; border-radius:3px; }
+::selection { background:#c9a84c; color:#061a10; }
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg,#061a10,#0a2818);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.55);
+}
+.hl img { height:60px; filter:drop-shadow(0 0 8px rgba(201,168,76,0.45)); transition:filter 0.3s; }
+.hl img:hover { filter:drop-shadow(0 0 18px rgba(201,168,76,0.9)); }
+.hb { text-align:center; flex:1; padding:0 20px; }
+.hb h1 { font-family:'Cormorant Garamond',serif; font-size:1.9em; font-weight:700; color:#c9a84c; letter-spacing:3px; text-shadow:0 0 20px rgba(201,168,76,0.35); line-height:1.1; }
+.hb p { font-size:0.73em; color:rgba(245,240,232,0.7); letter-spacing:2.5px; text-transform:uppercase; font-weight:300; margin-top:4px; }
+.hs { width:60px; }
+
+/* ── NAV ── */
+nav {
+  background:#0a2818;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  position:relative;
+}
+nav::after { content:''; position:absolute; bottom:0; left:15%; right:15%; height:1px; background:linear-gradient(90deg,transparent,#c9a84c,transparent); }
+nav a { color:rgba(245,240,232,0.65); text-decoration:none; font-size:0.74em; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; padding:16px 22px; position:relative; transition:color 0.3s; }
+nav a::after { content:''; position:absolute; bottom:0; left:50%; right:50%; height:2px; background:#c9a84c; transition:left 0.3s,right 0.3s; }
+nav a:hover, nav a.active { color:#e8c96a; }
+nav a:hover::after, nav a.active::after { left:10%; right:10%; }
+
+/* ── SECTION HEADER ── */
+.sh { text-align:center; margin-bottom:55px; }
+.sh .t { font-family:'Cormorant Garamond',serif; font-size:2.8em; font-weight:600; color:#c9a84c; letter-spacing:3px; line-height:1.1; margin-bottom:10px; }
+.sh .s { font-size:0.76em; color:rgba(245,240,232,0.7); letter-spacing:2.5px; text-transform:uppercase; font-weight:300; }
+.orn { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; }
+.orn::before { content:''; width:65px; height:1px; background:linear-gradient(90deg,transparent,#c9a84c); }
+.orn::after  { content:''; width:65px; height:1px; background:linear-gradient(90deg,#c9a84c,transparent); }
+.orn span { color:#c9a84c; font-size:1em; }
+
+/* ── HERO PAGE INTERIEURE ── */
+.hero-page { background:linear-gradient(135deg,#061a10,#0a2818); padding:80px 40px; text-align:center; border-bottom:1px solid rgba(201,168,76,0.2); position:relative; overflow:hidden; }
+.hero-page::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(201,168,76,0.07) 0%,transparent 70%); }
+.hero-page h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5em,5vw,3.8em); font-weight:600; color:#c9a84c; letter-spacing:4px; position:relative; }
+.hero-page p { color:rgba(245,240,232,0.7); font-size:0.82em; letter-spacing:2.5px; text-transform:uppercase; margin-top:10px; position:relative; }
+
+/* ── CARTE ── */
+.card { background:linear-gradient(145deg,#0a2818,#061a10); border:1px solid rgba(201,168,76,0.25); border-radius:14px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.45); transition:transform 0.35s,box-shadow 0.35s,border-color 0.35s; }
+.card:hover { transform:translateY(-8px); box-shadow:0 24px 70px rgba(0,0,0,0.55),0 0 35px rgba(201,168,76,0.3); border-color:#c9a84c; }
+.card h3 { font-family:'Cormorant Garamond',serif; color:#c9a84c; font-size:1.1em; font-weight:600; }
+
+/* ── BOUTONS ── */
+.btn { display:inline-block; font-family:'Jost',sans-serif; font-weight:600; font-size:0.76em; letter-spacing:2px; text-transform:uppercase; padding:13px 30px; border-radius:50px; border:none; cursor:pointer; text-decoration:none; transition:all 0.35s; white-space:nowrap; }
+.btn-gold { background:linear-gradient(135deg,#c9a84c,#e8c96a); color:#061a10; box-shadow:0 4px 22px rgba(201,168,76,0.4); }
+.btn-gold:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 10px 35px rgba(201,168,76,0.65); }
+.btn-outline { background:transparent; color:#c9a84c; border:1.5px solid #c9a84c; }
+.btn-outline:hover { background:#c9a84c; color:#061a10; transform:translateY(-2px); box-shadow:0 6px 20px rgba(201,168,76,0.35); }
+
+/* ── FORMULAIRES ── */
+.fg { margin-bottom:20px; }
+.fr { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+.fg label { display:block; font-size:0.74em; letter-spacing:1.5px; text-transform:uppercase; color:#c9a84c; margin-bottom:8px; font-weight:500; }
+.fg input, .fg select, .fg textarea { width:100%; padding:12px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(201,168,76,0.22); border-radius:8px; color:#f5f0e8; font-family:'Jost',sans-serif; font-size:0.9em; transition:border-color 0.35s,background 0.35s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { outline:none; border-color:#c9a84c; background:rgba(201,168,76,0.06); }
+.fg select option { background:#0a2818; color:#f5f0e8; }
+.fg textarea { resize:vertical; min-height:90px; }
+
+/* ── FOOTER ── */
+footer { background:linear-gradient(180deg,#0a2818,#061a10); border-top:1px solid rgba(201,168,76,0.2); padding:65px 40px 30px; margin-top:80px; }
+.fg-grid { max-width:1200px; margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:50px; padding-bottom:45px; border-bottom:1px solid rgba(201,168,76,0.12); }
+.fb h2 { font-family:'Cormorant Garamond',serif; color:#c9a84c; font-size:1.75em; font-weight:700; letter-spacing:2px; margin-bottom:5px; }
+.fb .tag { font-size:0.72em; color:rgba(245,240,232,0.7); letter-spacing:2px; text-transform:uppercase; font-weight:300; margin-bottom:18px; display:block; }
+.fb p { font-size:0.82em; color:rgba(245,240,232,0.45); line-height:1.9; max-width:265px; }
+.fb img { height:52px; margin-bottom:14px; filter:drop-shadow(0 0 8px rgba(201,168,76,0.4)); }
+.fc h4 { font-family:'Cormorant Garamond',serif; color:#c9a84c; font-size:1.05em; font-weight:600; letter-spacing:1.5px; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid rgba(201,168,76,0.18); }
+.fc a, .fc span { display:block; color:rgba(245,240,232,0.5); text-decoration:none; font-size:0.82em; line-height:2.5; transition:color 0.3s,padding-left 0.3s; }
+.fc a:hover { color:#c9a84c; padding-left:5px; }
+.sr { display:flex; gap:11px; }
+.sb { width:40px; height:40px; border-radius:50%; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.28); display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.35s; }
+.sb:hover { background:#c9a84c; border-color:#c9a84c; transform:translateY(-4px); box-shadow:0 8px 25px rgba(201,168,76,0.5); }
+.sb:hover svg { fill:#061a10 !important; }
+.fb-bot { max-width:1200px; margin:28px auto 0; display:flex; align-items:center; justify-content:space-between; font-size:0.74em; color:rgba(245,240,232,0.28); letter-spacing:1px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shine { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.fade-up { opacity:0; transform:translateY(28px); transition:opacity 0.75s ease,transform 0.75s ease; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  header { padding:14px 20px; }
+  .hb h1 { font-size:1.5em; }
+  .fg-grid { grid-template-columns:1fr 1fr; gap:30px; }
+}
+@media(max-width:600px) {
+  header { flex-wrap:wrap; justify-content:center; gap:10px; }
+  .hs { display:none; }
+  .hb h1 { font-size:1.25em; letter-spacing:1px; }
+  nav a { padding:12px 10px; font-size:0.67em; letter-spacing:1.5px; }
+  .sh .t { font-size:2em; }
+  .fg-grid { grid-template-columns:1fr; gap:25px; }
+  .fb-bot { flex-direction:column; gap:8px; text-align:center; }
+  .fr { grid-template-columns:1fr; }
+  footer { padding:45px 20px 25px; margin-top:50px; }
+}
+</style>
+  <style>
+    .events-sec{padding:80px 40px;max-width:1200px;margin:auto}
+    .ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .ec{overflow:hidden}
+    .ec-img{position:relative;height:220px;overflow:hidden}
+    .ec-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+    .ec:hover .ec-img img{transform:scale(1.07)}
+    .ec-badge{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#061a10;font-size:.7em;font-weight:700;letter-spacing:1px;padding:5px 13px;border-radius:20px}
+    .ec-body{padding:22px 24px 28px;display:flex;flex-direction:column;gap:10px}
+    .ec-body h3{font-size:1.05em;line-height:1.4}
+    .ec-meta span{font-size:.82em;color:rgba(245,240,232,.7);display:block;line-height:2}
+    .ec-meta strong{color:#e8c96a}
+    .ec-btn{margin-top:8px;padding:11px 20px;font-size:.75em}
+    @media(max-width:900px){.ev-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.ev-grid{grid-template-columns:1fr}.events-sec{padding:60px 20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="hl"><img src="logo.jpg" alt="Vase d'Honneur"></div>
+  <div class="hb"><h1>Vase d'Honneur</h1><p>Assemblée Bénie pour Conquérir</p></div>
+  <div class="hs"></div>
+</header>
+<nav>
+  <a href="index.html">Accueil</a><a href="programmes.html">Programmes</a>
+  <a href="evenements.html" class="active">Événements</a><a href="dons.html">Faire un Don</a>
+  <a href="contact.html">Contact</a><a href="apropos.html">À propos</a>
+</nav>
+<div class="hero-page">
+  <h1>Nos Événements</h1>
+  <p>Des moments de grâce, de gloire et de transformation</p>
+</div>
+<section class="events-sec">
+  <div class="sh fade-up">
+    <h2 class="t">Événements 2026</h2>
+    <p class="s">Venez vivre ces moments extraordinaires avec nous</p>
+    <div class="orn"><span>✦</span></div>
+  </div>
+  <div class="ev-grid">
+    <div class="ec card fade-up d1">
+      <div class="ec-img">
+        <img src="images/emg.jpeg" alt="Explosion de Miracles">
+        <span class="ec-badge" style="background:linear-gradient(135deg,#1a5c30,#0f3d20);color:#e8c96a">29 Mars 2026</span>
+      </div>
+      <div class="ec-body">
+        <h3>EXPLOSION DE MIRACLES ET DE GUÉRISONS</h3>
+        <div class="ec-meta">
+          <span><strong>📅</strong> 29 Mars 2026</span>
+          <span><strong>🎯</strong> Thème : Restitution des étoiles volées</span>
+          <span><strong>🕐</strong> 08h00</span>
+          <span><strong>📍</strong> Toumodi, Quartier CEG</span>
+        </div>
+        <a href="https://wa.me/2250172598091?text=Bonjour%2C%20je%20souhaite%20participer%20%C3%A0%20l%27Explosion%20de%20Miracles." target="_blank" class="btn btn-gold ec-btn">Je participe →</a>
+      </div>
+    </div>
+    <div class="ec card fade-up d2">
+      <div class="ec-img">
+        <img src="images/Mer.jpg" alt="3 Mercredis spéciaux">
+        <span class="ec-badge" style="background:linear-gradient(135deg,#1a5c30,#0f3d20);color:#e8c96a">4-11 & 18 Mars 2026</span>
+      </div>
+      <div class="ec-body">
+        <h3>3 MERCREDIS SPECIAUX</h3>
+        <div class="ec-meta">
+          <span><strong>📅</strong> 4-11 & 18 Mars 2026</span>
+          <span><strong>🎯</strong> Thème: La guerre des étoiles </span>
+          <span><strong>🕐</strong> 18h30</span>
+          <span><strong>📍</strong> Toumodi, Quartier CEG</span>
+        </div>
+        <a href="https://wa.me/2250172598091?text=Bonjour%2C%20je%20souhaite%20participer%20%C3%A0%20Dans%20Sa%20Pr%C3%A9sence." target="_blank" class="btn btn-gold ec-btn">Je participe →</a>
+      </div>
+    </div>
+    <div class="ec card fade-up d3">
+      <div class="ec-img">
+        <img src="images/cpa.jpeg" alt="Journée spéciale C'paque 2026">
+        <span class="ec-badge" style="background:linear-gradient(135deg,#1a5c30,#0f3d20);color:#e8c96a">Dimanche 15 Mars 2026</span>
+      </div>
+      <div class="ec-body">
+        <h3>JOURNEE SPECIALE C'PAQUE 2026</h3>
+        <div class="ec-meta">
+          <span><strong>📅</strong> 15 Mars 2026</span>
+          <span><strong>🎯</strong> La grande mobilisation</span>
+          <span><strong>🕐</strong> En simultanée dans toutes les églises VD</span>
+          <span><strong>📍</strong> Toumodi, Quartier CEG</span>
+        </div>
+        <a href="https://wa.me/2250172598091?text=Bonjour%2C%20je%20souhaite%20participer%20au%20Culte%20Bloom." target="_blank" class="btn btn-gold ec-btn">Je participe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="fg-grid">
+    <div class="fb fade-up">
+      <img src="logo.jpg" alt="Logo Vase d'Honneur">
+      <h2>Vase d'Honneur</h2>
+      <span class="tag">Assemblée Bénie pour Conquérir</span>
+      <p>Une église à Toumodi, Côte d'Ivoire, dédiée à former des disciples de Christ et manifester la gloire de Dieu dans les nations.</p>
+      <div class="sr" style="margin-top:18px">
+        <a href="https://wa.me/2250172598091" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="#25D366"><path d="M380.9 97.1C339-15.2 185.7-23 105.1 59.2 25.2 141-3.4 317 75.3 398.1l-25.7 94.2 96.8-25.4C228.2 546 380.5 527.5 459.5 405.7c80.4-123.4 51.8-299.5-74.2-308.5z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61569014617996" target="_blank" class="sb"><svg width="16" height="18" viewBox="0 0 320 512" fill="white"><path d="M279.14 288l14.22-92.66h-88.91V127.28c0-25.35 12.42-50.06 52.24-50.06H293V6.26S259.66 0 225.36 0C141.09 0 89.09 54.42 89.09 153.67v42.67H0v92.66h89.09V512h107.21V288z"/></svg></a>
+        <a href="https://www.instagram.com/vasedehonneur" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="white"><path d="M224 202.66c-34.71 0-62.93 28.22-62.93 62.93s28.22 62.93 62.93 62.93 62.93-28.22 62.93-62.93-28.21-62.93-62.93-62.93zm194.95-40.55c-4.62-52.82-39.88-88.13-92.77-92.77C309.42 65.63 268.35 64 224 64s-85.42 1.63-102.18 5.34c-52.89 4.64-88.15 39.95-92.77 92.77C25.63 178.58 24 219.65 24 264s1.63 85.42 5.05 102.18c4.62 52.82 39.88 88.08 92.77 92.77C138.58 462.37 179.65 464 224 464s85.42-1.63 102.18-5.05c52.89-4.69 88.15-39.95 92.77-92.77C422.37 349.42 424 308.35 424 264s-1.63-85.42-5.05-102.89zM224 338.66c-64.64 0-116.93-52.29-116.93-116.93S159.36 104.8 224 104.8 340.93 157.09 340.93 221.73 288.64 338.66 224 338.66z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc fade-up d1">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="programmes.html">Programmes</a>
+      <a href="evenements.html">Événements</a>
+      <a href="dons.html">Faire un Don</a>
+      <a href="apropos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="fc fade-up d2">
+      <h4>Nous trouver</h4>
+      <span>📍 Toumodi, Côte d'Ivoire</span>
+      <span>Quartier CEG</span>
+      <span>&nbsp;</span>
+      <span>📞 +225 07 06 02 37 38</span>
+      <span>📞 +225 01 72 79 24 89</span>
+    </div>
+    <div class="fc fade-up d3">
+      <h4>Horaires</h4>
+      <span>🕐 Dim. 07h30 — 1er Culte</span>
+      <span>🕐 Dim. 10h30 — 2ème Culte</span>
+      <span>🕐 Mer. 18h30 — Rdv des Champions</span>
+      <span>🕐 Mar. 18h30 — Éden</span>
+      <div style="margin-top:18px"><a href="dons.html" class="btn btn-gold" style="font-size:0.7em;padding:10px 20px">Soutenir ✦</a></div>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <span>© 2026 Vase d'Honneur — Assemblée Bénie pour Conquérir</span>
+    <span>Côte d'Ivoire · Mise en place By TheCode</span>
+  </div>
+  </footer>
+<script>
+  const _obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el => _obs.observe(el));
+</script>
+</body>
+</html>

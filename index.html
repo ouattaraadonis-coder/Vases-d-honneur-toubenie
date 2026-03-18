@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vase d'Honneur — Assemblée Bénie pour Conquérir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --or: #c9a84c; --or-vif: #e8c96a;
+  --vn: #061a10; --vf: #0a2818; --vm: #0f3d20;
+  --cr: #f5f0e8;
+}
+
+/* ── RESET TOTAL ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: #061a10;
+  color: #f5f0e8;
+  line-height: 1.7;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #061a10; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+::selection { background: #c9a84c; color: #061a10; }
+
+/* ── HEADER ── */
+header {
+  width: 100%;
+  background: linear-gradient(135deg, #061a10, #0a2818);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.55);
+}
+.hl { display: flex; align-items: center; gap: 14px; }
+.hl img {
+  height: 58px;
+  width: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid rgba(201,168,76,0.4);
+  filter: drop-shadow(0 0 8px rgba(201,168,76,0.4));
+  transition: filter 0.3s;
+  flex-shrink: 0;
+}
+.hl img:hover { filter: drop-shadow(0 0 18px rgba(201,168,76,0.8)); }
+.hb { text-align: center; flex: 1; padding: 0 20px; }
+.hb h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85em; font-weight: 700;
+  color: #c9a84c; letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(201,168,76,0.35);
+  line-height: 1.1;
+}
+.hb p { font-size: 0.72em; color: rgba(245,240,232,0.7); letter-spacing: 2.5px; text-transform: uppercase; font-weight: 300; margin-top: 4px; }
+.hs { width: 72px; }
+
+/* ── NAV ── */
+nav {
+  width: 100%;
+  background: #0a2818;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  position: relative;
+}
+nav::after { content: ''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, #c9a84c, transparent); }
+nav a {
+  color: rgba(245,240,232,0.65); text-decoration: none;
+  font-size: 0.74em; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 16px 22px; position: relative; transition: color 0.3s;
+}
+nav a::after { content: ''; position: absolute; bottom: 0; left: 50%; right: 50%; height: 2px; background: #c9a84c; transition: left 0.3s, right 0.3s; }
+nav a:hover, nav a.active { color: #e8c96a; }
+nav a:hover::after, nav a.active::after { left: 10%; right: 10%; }
+
+/* ── HERO STATIQUE (remplace le slider) ── */
+.hero-static {
+  width: 100%;
+  background: linear-gradient(135deg, #061a10 0%, #0a2818 50%, #0f3d20 100%);
+  padding: 100px 40px 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-static::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-static::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+}
+.hero-eyebrow {
+  font-size: 0.72em; letter-spacing: 4px; text-transform: uppercase;
+  color: #c9a84c; margin-bottom: 22px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  position: relative;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 50px; height: 1px; background: #c9a84c; }
+.hero-logo-big {
+  width: 130px; height: 130px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid rgba(201,168,76,0.5);
+  box-shadow: 0 0 0 8px rgba(201,168,76,0.08), 0 20px 60px rgba(0,0,0,0.5);
+  margin: 0 auto 30px;
+  display: block;
+  animation: float 5s ease-in-out infinite;
+  position: relative;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5em, 5vw, 4em);
+  font-weight: 600; line-height: 1.1; margin-bottom: 20px;
+  background: linear-gradient(135deg, #f5f0e8 30%, #e8c96a 60%, #f5f0e8 90%);
+  background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+  position: relative;
+}
+.hero-sub {
+  font-size: 0.98em; color: rgba(245,240,232,0.75);
+  max-width: 580px; margin: 0 auto 35px;
+  line-height: 1.85; position: relative;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* ── STATS ── */
+.stats { width: 100%; background: linear-gradient(135deg, #0a2818, #0f3d20); border-top: 1px solid rgba(201,168,76,0.2); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 30px 40px; }
+.stats-in { max-width: 950px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; text-align: center; }
+.si { padding: 10px; }
+.sn { font-family: 'Cormorant Garamond', serif; font-size: 2.5em; font-weight: 700; color: #c9a84c; display: block; text-shadow: 0 0 20px rgba(201,168,76,0.3); }
+.sl { font-size: 0.7em; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.7); }
+
+/* ── SECTION TITRE ── */
+.sh { text-align: center; margin-bottom: 55px; }
+.sh .t { font-family: 'Cormorant Garamond', serif; font-size: 2.8em; font-weight: 600; color: #c9a84c; letter-spacing: 3px; line-height: 1.1; margin-bottom: 10px; }
+.sh .s { font-size: 0.76em; color: rgba(245,240,232,0.7); letter-spacing: 2.5px; text-transform: uppercase; font-weight: 300; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.orn::before { content: ''; width: 65px; height: 1px; background: linear-gradient(90deg, transparent, #c9a84c); }
+.orn::after  { content: ''; width: 65px; height: 1px; background: linear-gradient(90deg, #c9a84c, transparent); }
+.orn span { color: #c9a84c; }
+
+/* ── CARTE ── */
+.card { background: linear-gradient(145deg, #0a2818, #061a10); border: 1px solid rgba(201,168,76,0.25); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.45); transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 35px rgba(201,168,76,0.3); border-color: #c9a84c; }
+.card h3 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.1em; font-weight: 600; }
+
+/* ── BOUTONS ── */
+.btn { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.76em; letter-spacing: 2px; text-transform: uppercase; padding: 13px 30px; border-radius: 50px; border: none; cursor: pointer; text-decoration: none; transition: all 0.35s; white-space: nowrap; }
+.btn-gold { background: linear-gradient(135deg, #c9a84c, #e8c96a); color: #061a10; box-shadow: 0 4px 22px rgba(201,168,76,0.4); }
+.btn-gold:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 35px rgba(201,168,76,0.65); }
+.btn-outline { background: transparent; color: #c9a84c; border: 1.5px solid #c9a84c; }
+.btn-outline:hover { background: #c9a84c; color: #061a10; transform: translateY(-2px); }
+
+/* ── À PROPOS ── */
+.abt-wrap { width: 100%; padding: 90px 40px; }
+.abt { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.abt-txt h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4em; font-weight: 600; color: #c9a84c; margin-bottom: 20px; line-height: 1.2; }
+.abt-txt p { color: rgba(245,240,232,0.7); margin-bottom: 14px; font-size: 0.93em; }
+.verset { border-left: 3px solid #c9a84c; padding: 15px 20px; margin: 25px 0; background: rgba(201,168,76,0.12); border-radius: 0 8px 8px 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05em; line-height: 1.7; }
+.abt-right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vc { background: linear-gradient(145deg, #0a2818, #061a10); border: 1px solid rgba(201,168,76,0.22); border-radius: 14px; padding: 22px 18px; transition: all 0.3s; }
+.vc:hover { border-color: #c9a84c; transform: scale(1.02); }
+.vc .ico { font-size: 1.8em; margin-bottom: 10px; }
+.vc h4 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1em; margin-bottom: 6px; }
+.vc p { font-size: 0.8em; color: rgba(245,240,232,0.7); line-height: 1.6; }
+
+/* ── PROGRAMMES ── */
+.prog-sec { width: 100%; background: linear-gradient(180deg, #061a10, #0a2818); padding: 90px 40px; }
+.prog-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; }
+.pc { padding: 30px 25px; position: relative; }
+.pc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #c9a84c, transparent); }
+.pi { width: 56px; height: 56px; border-radius: 50%; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35); display: flex; align-items: center; justify-content: center; font-size: 1.4em; margin-bottom: 18px; animation: float 4s ease-in-out infinite; }
+.pc p { font-size: 0.82em; color: rgba(245,240,232,0.7); margin-bottom: 18px; line-height: 1.7; }
+.pt { display: inline-block; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: #e8c96a; font-size: 0.7em; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 20px; font-weight: 500; margin: 3px 0; }
+
+/* ── PASTEURS — layout horizontal ── */
+.past-sec { width: 100%; padding: 90px 40px; }
+.past-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; }
+/* Carte pasteur horizontale : photo à gauche, texte à droite */
+.pkc {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 30px 28px;
+  text-align: left;
+}
+.pkc-photo {
+  flex-shrink: 0;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #c9a84c;
+  box-shadow: 0 0 0 6px rgba(201,168,76,0.12);
+  transition: box-shadow 0.3s;
+}
+.pkc:hover .pkc-photo { box-shadow: 0 0 0 9px rgba(201,168,76,0.22), 0 0 35px rgba(201,168,76,0.3); }
+.pkc-body { flex: 1; min-width: 0; }
+.pname { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.05em; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+.prole { font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.7); margin-bottom: 12px; }
+.pverse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88em; color: rgba(245,240,232,0.55); border-top: 1px solid rgba(201,168,76,0.2); padding-top: 10px; line-height: 1.6; }
+
+/* ── INTERACTION (sans calendrier = 2 colonnes) ── */
+.int-sec { width: 100%; padding: 90px 40px; background: #0a2818; }
+.int-grid { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(2,1fr); gap: 25px; }
+.ikc { padding: 30px 25px; }
+.ikc h3 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.1em; margin-bottom: 20px; }
+.ikc input, .ikc textarea { width: 100%; padding: 10px 13px; margin: 5px 0 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; color: #f5f0e8; font-family: 'Jost', sans-serif; font-size: 0.87em; transition: border-color 0.3s; }
+.ikc input:focus, .ikc textarea:focus { outline: none; border-color: #c9a84c; }
+.ikc textarea { resize: vertical; min-height: 78px; }
+.ikc .btn { width: 100%; text-align: center; margin-top: 10px; display: block; }
+
+/* ── FOOTER ── */
+footer { width: 100%; background: linear-gradient(180deg, #0a2818, #061a10); border-top: 1px solid rgba(201,168,76,0.2); padding: 65px 40px 30px; margin-top: 80px; }
+.fg-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 45px; border-bottom: 1px solid rgba(201,168,76,0.12); }
+.fb img { height: 58px; width: 58px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; border: 1.5px solid rgba(201,168,76,0.35); }
+.fb h2 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.75em; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px; }
+.fb .tag { font-size: 0.72em; color: rgba(245,240,232,0.7); letter-spacing: 2px; text-transform: uppercase; font-weight: 300; margin-bottom: 18px; display: block; }
+.fb p { font-size: 0.82em; color: rgba(245,240,232,0.45); line-height: 1.9; max-width: 265px; }
+.fc h4 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.05em; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(201,168,76,0.18); }
+.fc a, .fc span { display: block; color: rgba(245,240,232,0.5); text-decoration: none; font-size: 0.82em; line-height: 2.5; transition: color 0.3s, padding-left 0.3s; }
+.fc a:hover { color: #c9a84c; padding-left: 5px; }
+.sr { display: flex; gap: 11px; margin-top: 18px; }
+.sb { width: 40px; height: 40px; border-radius: 50%; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.28); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.35s; }
+.sb:hover { background: #c9a84c; border-color: #c9a84c; transform: translateY(-4px); box-shadow: 0 8px 25px rgba(201,168,76,0.5); }
+.sb:hover svg { fill: #061a10 !important; }
+.fb-bot { max-width: 1200px; margin: 28px auto 0; display: flex; align-items: center; justify-content: space-between; font-size: 0.74em; color: rgba(245,240,232,0.28); letter-spacing: 1px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes shine  { 0% { background-position:-200% center; } 100% { background-position:200% center; } }
+@keyframes float  { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  header { padding: 12px 20px; }
+  .hb h1 { font-size: 1.5em; }
+  .abt { grid-template-columns: 1fr; gap: 40px; }
+  .prog-grid { grid-template-columns: 1fr 1fr; }
+  .past-grid { grid-template-columns: 1fr; }
+  .stats-in { grid-template-columns: 1fr 1fr; }
+  .fg-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .int-grid { grid-template-columns: 1fr; max-width: 480px; }
+}
+@media(max-width:600px) {
+  header { flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hs { display: none; }
+  .hb h1 { font-size: 1.2em; letter-spacing: 1px; }
+  nav a { padding: 12px 10px; font-size: 0.67em; }
+  .sh .t { font-size: 2em; }
+  .abt-wrap, .prog-sec, .past-sec, .int-sec { padding: 60px 20px; }
+  .abt-right { grid-template-columns: 1fr; }
+  .prog-grid { grid-template-columns: 1fr; }
+  .past-grid { grid-template-columns: 1fr; }
+  .pkc { flex-direction: column; text-align: center; }
+  .pkc-body { text-align: center; }
+  .pverse { text-align: center; }
+  .stats-in { grid-template-columns: 1fr 1fr; }
+  .fg-grid { grid-template-columns: 1fr; gap: 25px; }
+  .fb-bot { flex-direction: column; gap: 8px; text-align: center; }
+  footer { padding: 45px 20px 25px; margin-top: 50px; }
+  .hero-static { padding: 70px 20px 60px; }
+  .hero-logo-big { width: 100px; height: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hl">
+    <img src="logo.jpg" alt="Logo Vase d'Honneur">
+  </div>
+  <div class="hb">
+    <h1>Vase d'Honneur</h1>
+    <p>Assemblée Bénie pour Conquérir</p>
+  </div>
+  <div class="hs"></div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="active">Accueil</a>
+  <a href="programmes.html">Programmes</a>
+  <a href="evenements.html">Événements</a>
+  <a href="dons.html">Faire un Don</a>
+  <a href="contact.html">Contact</a>
+  <a href="apropos.html">À propos</a>
+</nav>
+
+<!-- HERO STATIQUE (remplace le slider) -->
+<div class="hero-static">
+  <div class="hero-eyebrow">Toumodi, Côte d'Ivoire</div>
+  <img src="logo.jpg" alt="Vase d'Honneur" class="hero-logo-big">
+  <h1 class="hero-title">Bienvenue à l'Assemblée<br>Bénie pour Conquérir</h1>
+  <p class="hero-sub">Un lieu de foi, de transformation et de communion. Rejoignez une communauté passionnée qui grandit dans l'amour de Dieu et fait des nations des vases d'honneur.</p>
+  <div class="hero-btns">
+    <a href="apropos.html" class="btn btn-gold">Nous découvrir</a>
+    <a href="dons.html" class="btn btn-outline">Soutenir l'église</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="si fade-up d1"><span class="sn">1000</span><span class="sl">Disciples d'ici 2030</span></div>
+    <div class="si fade-up d2"><span class="sn">3</span><span class="sl">Cultes par semaine</span></div>
+    <div class="si fade-up d3"><span class="sn">2</span><span class="sl">Pasteurs dévoués</span></div>
+    <div class="si fade-up d4"><span class="sn">2026</span><span class="sl">Année de Distinction Divine</span></div>
+  </div>
+</div>
+
+<!-- À PROPOS -->
+<div class="abt-wrap">
+  <div class="abt">
+    <div class="abt-txt fade-up">
+      <h2>Un Lieu de Foi,<br>de Grâce & de Puissance</h2>
+      <p>L'Assemblée Vase d'Honneur est une église évangélique fondée sur la Parole de Dieu, dédiée à former des disciples authentiques de Christ pour la manifestation de son règne.</p>
+      <p>Nous croyons que chaque personne peut devenir un vase d'honneur — purifiée, sanctifiée et utile entre les mains de Dieu.</p>
+      <blockquote class="verset">
+        « Si quelqu'un se purifie, il sera un vase d'honneur, sanctifié, utile à son maître, propre à toute bonne œuvre. »<br>
+        <strong style="color:#c9a84c">— 2 Timothée 2:21</strong>
+      </blockquote>
+      <a href="apropos.html" class="btn btn-outline">En savoir plus</a>
+    </div>
+    <div class="abt-right">
+      <div class="vc fade-up d1"><div class="ico">🎯</div><h4>Notre Vision</h4><p>Faire de toutes les nations des vases d'honneur pour la manifestation du règne de Dieu.</p></div>
+      <div class="vc fade-up d2"><div class="ico">✝️</div><h4>Notre Mission</h4><p>Gagner des âmes, restaurer les vies et manifester la puissance de Dieu.</p></div>
+      <div class="vc fade-up d3"><div class="ico">🏆</div><h4>Notre Objectif</h4><p>Gagner et former 1000 disciples de Christ d'ici 2030.</p></div>
+      <div class="vc fade-up d4"><div class="ico">🕊️</div><h4>Nos Valeurs</h4><p>Amour, Pureté, Excellence, Créativité et Service envers Dieu et les hommes.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMMES -->
+<section class="prog-sec">
+  <div class="prog-grid">
+    <div class="sh fade-up" style="grid-column:1/-1; margin-bottom:40px">
+      <h2 class="t">Nos Programmes</h2>
+      <p class="s">Rejoignez-nous chaque semaine</p>
+      <div class="orn"><span>✦</span></div>
+    </div>
+    <div class="pc card fade-up d1">
+      <div class="pl"><img src="images/culte.jpg" width="90"></div>
+      <h3>Culte de Contemplation & d'Adoration</h3>
+      <p>Louange, adoration et enseignement puissant chaque dimanche matin.</p>
+      <span class="pt">1er Culte 07h30</span><br><span class="pt">2e Culte 10h30</span>
+    </div>
+    <div class="pc card fade-up d2">
+        <div class="pl"><img src="images/rdv.jpg" width="90"></div>
+      <h3>Le Rendez-Vous des Champions</h3>
+      <p>Approfondissement de la Parole de Dieu pour grandir en foi chaque semaine.</p>
+      <span class="pt">Mercredi 18h30</span>
+    </div>
+    <div class="pc card fade-up d3">
+      <div class="pl"><img src="images/culte.jpg" width="90"></div>
+      <h3>Mardi du Mariage — Éden</h3>
+      <p>Un temps dédié aux couples et futurs mariés pour grandir ensemble en Dieu.</p>
+      <span class="pt">Mardi 18h30</span>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:40px">
+    <a href="programmes.html" class="btn btn-outline fade-up">Voir tous les programmes</a>
+  </div>
+</section>
+
+<!-- PASTEURS — photo à gauche, texte à droite -->
+<section class="past-sec">
+  <div style="max-width:1000px; margin:0 auto">
+    <div class="sh fade-up">
+      <h2 class="t">Nos Pasteurs</h2>
+      <p class="s">Des serviteurs au cœur de Dieu</p>
+      <div class="orn"><span>✦</span></div>
+    </div>
+    <div class="past-grid">
+      <div class="pkc card fade-up d1">
+        <img src="images/pst1.jpg" alt="Pasteur Mohamed Sanodo" class="pkc-photo">
+        <div class="pkc-body">
+          <div class="pname">Pasteur Mohamed Sanodo</div>
+          <div class="prole">Pasteur Principal</div>
+          <div class="pverse">« Je puis tout par celui qui me fortifie. »<br>— Philippiens 4:13</div>
+        </div>
+      </div>
+      <div class="pkc card fade-up d2">
+        <img src="images/pst2.jpeg" alt="Pasteur Jean-Didier Assielou" class="pkc-photo">
+        <div class="pkc-body">
+          <div class="pname">Pasteur Jean-Didier Assielou</div>
+          <div class="prole">Pasteur Résident</div>
+          <div class="pverse">« L'Éternel est mon berger, je ne manquerai de rien. »<br>— Psaume 23:1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTION — sans calendrier, 2 colonnes -->
+<section class="int-sec">
+  <div style="max-width:800px; margin:0 auto">
+    <div class="sh fade-up">
+      <h2 class="t">Connectez-vous à Nous</h2>
+      <p class="s">Prière · Newsletter</p>
+      <div class="orn"><span>✦</span></div>
+    </div>
+    <div class="int-grid">
+      <div class="ikc card fade-up d1">
+        <h3>🙏 Demande de Prière</h3>
+        <form onsubmit="envoyerPriere(event)">
+          <input type="text" placeholder="Votre nom" required>
+          <input type="email" placeholder="Votre email" required>
+          <textarea placeholder="Votre demande de prière..." required></textarea>
+          <button type="submit" class="btn btn-gold">Envoyer</button>
+        </form>
+      </div>
+      <div class="ikc card fade-up d2">
+        <h3>📩 Newsletter</h3>
+        <p style="font-size:.84em;color:rgba(245,240,232,.7);margin-bottom:20px;line-height:1.7">Recevez nos actualités, sermons et annonces dans votre boîte mail chaque semaine.</p>
+        <form onsubmit="inscrireNL(event)">
+          <input type="text" placeholder="Votre nom">
+          <input type="email" placeholder="Email" required>
+          <button type="submit" class="btn btn-gold">S'inscrire</button>
+        </form>
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(201,168,76,.15)">
+          <a href="https://wa.me/2250172598091" target="_blank" class="btn btn-outline" style="width:100%;display:block;text-align:center">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div class="fb fade-up">
+      <img src="logo.jpg" alt="Logo Vase d'Honneur">
+      <h2>Vase d'Honneur</h2>
+      <span class="tag">Assemblée Bénie pour Conquérir</span>
+      <p>Une église à Toumodi, Côte d'Ivoire, dédiée à former des disciples de Christ et manifester la gloire de Dieu dans les nations.</p>
+      <div class="sr">
+        <a href="https://wa.me/2250172598091" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="#25D366"><path d="M380.9 97.1C339-15.2 185.7-23 105.1 59.2 25.2 141-3.4 317 75.3 398.1l-25.7 94.2 96.8-25.4C228.2 546 380.5 527.5 459.5 405.7c80.4-123.4 51.8-299.5-74.2-308.5z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61569014617996" target="_blank" class="sb"><svg width="16" height="18" viewBox="0 0 320 512" fill="white"><path d="M279.14 288l14.22-92.66h-88.91V127.28c0-25.35 12.42-50.06 52.24-50.06H293V6.26S259.66 0 225.36 0C141.09 0 89.09 54.42 89.09 153.67v42.67H0v92.66h89.09V512h107.21V288z"/></svg></a>
+        <a href="https://www.instagram.com/vasedehonneur" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="white"><path d="M224 202.66c-34.71 0-62.93 28.22-62.93 62.93s28.22 62.93 62.93 62.93 62.93-28.22 62.93-62.93-28.21-62.93-62.93-62.93zm194.95-40.55c-4.62-52.82-39.88-88.13-92.77-92.77C309.42 65.63 268.35 64 224 64s-85.42 1.63-102.18 5.34c-52.89 4.64-88.15 39.95-92.77 92.77C25.63 178.58 24 219.65 24 264s1.63 85.42 5.05 102.18c4.62 52.82 39.88 88.08 92.77 92.77C138.58 462.37 179.65 464 224 464s85.42-1.63 102.18-5.05c52.89-4.69 88.15-39.95 92.77-92.77C422.37 349.42 424 308.35 424 264s-1.63-85.42-5.05-102.89z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc fade-up d1">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="programmes.html">Programmes</a>
+      <a href="evenements.html">Événements</a>
+      <a href="dons.html">Faire un Don</a>
+      <a href="apropos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="fc fade-up d2">
+      <h4>Nous trouver</h4>
+      <span>📍 Toumodi, Côte d'Ivoire</span>
+      <span>Quartier CEG, dans le prolongement du ministère de la construction</span>
+      <span>&nbsp;</span>
+      <span>📞 +225 07 06 02 37 38</span>
+      <span>📞 +225 01 72 79 24 89</span>
+    </div>
+    <div class="fc fade-up d3">
+      <h4>Horaires</h4>
+      <span>🕐 Dim. 07h30 — 1er Culte</span>
+      <span>🕐 Dim. 10h30 — 2ème Culte</span>
+      <span>🕐 Mer. 18h30 — Rdv des Champions</span>
+      <span>🕐 Mar. 18h30 — Éden</span>
+      <div style="margin-top:18px"><a href="dons.html" class="btn btn-gold" style="font-size:0.7em;padding:10px 20px">Soutenir ✦</a></div>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <span>© 2026 Vase d'Honneur — Assemblée Bénie pour Conquérir</span>
+    <span>Côte d'Ivoire · Mise en place By TheCode</span>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  function envoyerPriere(e) { e.preventDefault(); alert('✝ Votre demande de prière a été reçue. Nous intercédons pour vous !'); e.target.reset(); }
+  function inscrireNL(e)    { e.preventDefault(); alert('✅ Inscription réussie ! Que Dieu vous bénisse.'); e.target.reset(); }
+</script>
+</body>
+</html>

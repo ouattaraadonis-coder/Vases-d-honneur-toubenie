@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faire un Don — Vase d'Honneur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; overflow-x: hidden; }
+body { font-family: 'Jost', sans-serif; background: #061a10; color: #f5f0e8; line-height: 1.7; }
+::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: #061a10; } ::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+::selection { background: #c9a84c; color: #061a10; }
+
+/* HEADER */
+header { width: 100%; background: linear-gradient(135deg,#061a10,#0a2818); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(201,168,76,.25); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,.55); }
+.hl img { height: 58px; width: 58px; object-fit: cover; border-radius: 8px; filter: drop-shadow(0 0 8px rgba(201,168,76,.45)); transition: filter .3s; }
+.hb { text-align: center; flex: 1; padding: 0 20px; }
+.hb h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.9em; font-weight: 700; color: #c9a84c; letter-spacing: 3px; line-height: 1.1; }
+.hb p { font-size: .73em; color: rgba(245,240,232,.7); letter-spacing: 2.5px; text-transform: uppercase; font-weight: 300; margin-top: 4px; }
+.hs { width: 58px; }
+
+/* NAV */
+nav { width: 100%; background: #0a2818; display: flex; justify-content: center; flex-wrap: wrap; border-bottom: 1px solid rgba(201,168,76,.15); position: relative; }
+nav::after { content: ''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg,transparent,#c9a84c,transparent); }
+nav a { color: rgba(245,240,232,.65); text-decoration: none; font-size: .74em; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; padding: 16px 22px; position: relative; transition: color .3s; }
+nav a::after { content: ''; position: absolute; bottom: 0; left: 50%; right: 50%; height: 2px; background: #c9a84c; transition: left .3s, right .3s; }
+nav a:hover, nav a.active { color: #e8c96a; }
+nav a:hover::after, nav a.active::after { left: 10%; right: 10%; }
+
+/* HERO PAGE */
+.hero-page { width: 100%; background: linear-gradient(135deg,#061a10,#0a2818); padding: 80px 40px; text-align: center; border-bottom: 1px solid rgba(201,168,76,.2); position: relative; overflow: hidden; }
+.hero-page::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center,rgba(201,168,76,.07),transparent 70%); }
+.hero-page h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5em,5vw,3.8em); font-weight: 600; color: #c9a84c; letter-spacing: 4px; position: relative; }
+.hero-page p { color: rgba(245,240,232,.7); font-size: .82em; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 10px; position: relative; }
+
+/* BOUTONS */
+.btn { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 600; font-size: .76em; letter-spacing: 2px; text-transform: uppercase; padding: 13px 30px; border-radius: 50px; border: none; cursor: pointer; text-decoration: none; transition: all .35s; white-space: nowrap; }
+.btn-gold { background: linear-gradient(135deg,#c9a84c,#e8c96a); color: #061a10; box-shadow: 0 4px 22px rgba(201,168,76,.4); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(201,168,76,.65); }
+.btn-outline { background: transparent; color: #c9a84c; border: 1.5px solid #c9a84c; }
+.btn-outline:hover { background: #c9a84c; color: #061a10; transform: translateY(-2px); }
+
+/* FORMULAIRE GLOBAL */
+.fg { margin-bottom: 18px; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.fg label { display: block; font-size: .74em; letter-spacing: 1.5px; text-transform: uppercase; color: #c9a84c; margin-bottom: 7px; font-weight: 500; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 11px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(201,168,76,.22); border-radius: 8px; color: #f5f0e8; font-family: 'Jost', sans-serif; font-size: .88em; transition: border-color .3s; }
+.fg input:focus, .fg select:focus { outline: none; border-color: #c9a84c; background: rgba(201,168,76,.06); }
+.fg select option { background: #0a2818; }
+
+/* MISE EN PAGE DONS */
+.dons-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+.layout-2 { display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+
+/* BOITE FORMULAIRE */
+.don-box { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,.25); border-radius: 20px; padding: 45px 50px; }
+.don-box h2 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.9em; font-weight: 600; text-align: center; margin-bottom: 6px; }
+.don-box .sub { text-align: center; font-size: .78em; color: rgba(245,240,232,.7); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 30px; display: block; }
+
+/* ÉTAPES */
+.steps { display: flex; justify-content: center; align-items: center; gap: 0; margin-bottom: 30px; }
+.step { display: flex; align-items: center; gap: 7px; }
+.sc { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(201,168,76,.3); color: rgba(245,240,232,.4); font-size: .82em; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: all .3s; flex-shrink: 0; }
+.sc.active { background: #c9a84c; border-color: #c9a84c; color: #061a10; }
+.sc.done { background: #0f3d20; border-color: #c9a84c; color: #c9a84c; }
+.slabel { font-size: .65em; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,240,232,.45); white-space: nowrap; }
+.sline { width: 30px; height: 1px; background: rgba(201,168,76,.2); margin: 0 5px; }
+
+/* TYPE DE DON */
+.type-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 10px 0 18px; }
+.tb { background: rgba(201,168,76,.08); border: 2px solid rgba(201,168,76,.18); border-radius: 10px; padding: 13px 8px; text-align: center; cursor: pointer; transition: all .3s; }
+.tb:hover, .tb.sel { background: linear-gradient(135deg,#0f3d20,#1a5c30); border-color: #c9a84c; box-shadow: 0 0 18px rgba(201,168,76,.2); }
+.ti { font-size: 1.6em; margin-bottom: 6px; }
+.tl { font-size: .73em; color: #f5f0e8; font-weight: 500; letter-spacing: .5px; }
+
+/* MONTANTS */
+.amounts { display: flex; flex-wrap: wrap; gap: 9px; margin: 10px 0 14px; }
+.ab { background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3); color: #e8c96a; font-family: 'Jost', sans-serif; font-size: .83em; font-weight: 600; padding: 9px 18px; border-radius: 8px; cursor: pointer; transition: all .3s; }
+.ab:hover, .ab.sel { background: #c9a84c; color: #061a10; border-color: #c9a84c; }
+
+/* OPÉRATEURS DE PAIEMENT */
+.pay-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 10px 0 14px; }
+.pb { background: rgba(201,168,76,.08); border: 2px solid rgba(201,168,76,.18); border-radius: 12px; padding: 16px 10px; text-align: center; cursor: pointer; transition: all .3s; }
+.pb:hover, .pb.sel { border-color: #c9a84c; background: rgba(201,168,76,.15); box-shadow: 0 0 20px rgba(201,168,76,.2); }
+.pl { font-size: 1.8em; margin-bottom: 6px; }
+/* Logos opérateurs images */
+.op-logo { width: 72px; height: 72px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.45); transition: box-shadow .3s, transform .3s; }
+.op-logo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 5px; }
+.pb:hover .op-logo, .pb.sel .op-logo { box-shadow: 0 8px 28px rgba(0,0,0,.6); transform: scale(1.1); }
+.pn { font-size: .82em; font-weight: 600; color: #f5f0e8; margin-bottom: 3px; }
+.pnum { font-size: .7em; color: #c9a84c; font-weight: 500; }
+
+/* ZONE D'INSTRUCTION */
+.pay-info { background: linear-gradient(135deg,#0f3d20,#0a2818); border: 1px solid rgba(201,168,76,.3); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; font-size: .86em; line-height: 1.9; }
+.pay-info .montant-affi { color: #e8c96a; font-weight: 700; font-size: 1.1em; }
+.pay-info .num-affi { color: #e8c96a; font-weight: 700; }
+
+/* RÉCAPITULATIF */
+.sim-box { display: none; background: linear-gradient(135deg,#0f3d20,#1a5c30); border: 1px solid #c9a84c; border-radius: 12px; padding: 20px 22px; margin-top: 18px; font-size: .87em; line-height: 2; }
+.sim-box .st { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.3em; font-weight: 600; margin-bottom: 8px; }
+
+/* COLONNE DROITE */
+.verse-side { background: linear-gradient(135deg,#0a2818,#0f3d20); border: 1px solid rgba(201,168,76,.3); border-radius: 16px; padding: 30px; text-align: center; }
+.verse-side blockquote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05em; color: #f5f0e8; line-height: 1.85; margin-bottom: 12px; }
+.verse-side cite { color: #c9a84c; font-size: .8em; letter-spacing: 1px; }
+.bignum { font-size: 2.5em; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: #c9a84c; display: block; margin-top: 20px; }
+.bignuml { font-size: .7em; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,.7); }
+.why-card { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,.2); border-radius: 16px; padding: 25px; margin-top: 18px; }
+.why-card h4 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.15em; margin-bottom: 16px; }
+.why-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.wi { font-size: 1.3em; margin-top: 2px; }
+.wt { font-size: .84em; font-weight: 600; color: #f5f0e8; }
+.ws { font-size: .76em; color: rgba(245,240,232,.5); }
+
+/* FADE-UP */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* FOOTER */
+footer { width: 100%; background: linear-gradient(180deg,#0a2818,#061a10); border-top: 1px solid rgba(201,168,76,.2); padding: 65px 40px 30px; margin-top: 80px; }
+.fg-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 45px; border-bottom: 1px solid rgba(201,168,76,.12); }
+.fb h2 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.75em; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px; }
+.fb .tag { font-size: .72em; color: rgba(245,240,232,.7); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; display: block; }
+.fb p { font-size: .82em; color: rgba(245,240,232,.45); line-height: 1.9; max-width: 265px; }
+.fb img { height: 58px; width: 58px; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
+.fc h4 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.05em; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(201,168,76,.18); }
+.fc a, .fc span { display: block; color: rgba(245,240,232,.5); text-decoration: none; font-size: .82em; line-height: 2.5; transition: color .3s, padding-left .3s; }
+.fc a:hover { color: #c9a84c; padding-left: 5px; }
+.sr { display: flex; gap: 11px; margin-top: 18px; }
+.sb { width: 40px; height: 40px; border-radius: 50%; background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.28); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all .35s; }
+.sb:hover { background: #c9a84c; transform: translateY(-4px); }
+.fb-bot { max-width: 1200px; margin: 28px auto 0; display: flex; align-items: center; justify-content: space-between; font-size: .74em; color: rgba(245,240,232,.28); }
+
+@media(max-width:900px) { .layout-2 { grid-template-columns: 1fr; } .type-grid { grid-template-columns: repeat(2,1fr); } .don-box { padding: 30px 25px; } .fg-grid { grid-template-columns: 1fr 1fr; gap: 30px; } }
+@media(max-width:600px) { .dons-wrap { padding: 50px 18px; } .steps .slabel { display: none; } .sline { width: 16px; } .pay-grid { grid-template-columns: 1fr 1fr 1fr; } .fr { grid-template-columns: 1fr; } .fg-grid { grid-template-columns: 1fr; gap: 25px; } .fb-bot { flex-direction: column; gap: 8px; text-align: center; } footer { padding: 45px 20px 25px; margin-top: 50px; } header { padding: 12px 18px; } .hs { display: none; } .hb h1 { font-size: 1.4em; } nav a { padding: 12px 10px; font-size: .67em; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hl"><img src="logo.jpg" alt="Logo Vase d'Honneur"></div>
+  <div class="hb"><h1>Vase d'Honneur</h1><p>Assemblée Bénie pour Conquérir</p></div>
+  <div class="hs"></div>
+</header>
+
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="programmes.html">Programmes</a>
+  <a href="evenements.html">Événements</a>
+  <a href="dons.html" class="active">Faire un Don</a>
+  <a href="contact.html">Contact</a>
+  <a href="apropos.html">À propos</a>
+</nav>
+
+<div class="hero-page">
+  <h1>Faire un Don</h1>
+  <p>Semez dans le Royaume de Dieu · Chaque offrande est bénie</p>
+</div>
+
+<div class="dons-wrap">
+  <div class="layout-2">
+
+    <!-- FORMULAIRE -->
+    <div class="don-box fade-up">
+      <h2>Votre Offrande</h2>
+      <span class="sub">Chaque centime compte pour le Royaume</span>
+
+      <!-- ÉTAPES -->
+      <div class="steps">
+        <div class="step"><div class="sc active" id="sc1">1</div><span class="slabel">Type</span></div>
+        <div class="sline"></div>
+        <div class="step"><div class="sc" id="sc2">2</div><span class="slabel">Montant</span></div>
+        <div class="sline"></div>
+        <div class="step"><div class="sc" id="sc3">3</div><span class="slabel">Paiement</span></div>
+        <div class="sline"></div>
+        <div class="step"><div class="sc" id="sc4">4</div><span class="slabel">Confirmer</span></div>
+      </div>
+
+      <form id="donForm">
+        <!-- ÉTAPE 1 : TYPE -->
+        <div class="fg">
+          <label>① Type de don</label>
+          <div class="type-grid">
+            <div class="tb sel" onclick="selType(this,'Dîme')"><div class="ti">💰</div><div class="tl">Dîme</div></div>
+            <div class="tb" onclick="selType(this,'Offrande')"><div class="ti">🎁</div><div class="tl">Offrande</div></div>
+            <div class="tb" onclick="selType(this,'Aide Sociale')"><div class="ti">🤝</div><div class="tl">Aide Sociale</div></div>
+            <div class="tb" onclick="selType(this,'Construction')"><div class="ti">🏛️</div><div class="tl">Construction</div></div>
+          </div>
+          <input type="hidden" id="typeDon" value="Dîme">
+        </div>
+
+        <!-- ÉTAPE 2 : MONTANT -->
+        <div class="fg">
+          <label>② Montant (FCFA)</label>
+          <div class="amounts">
+            <button type="button" class="ab" onclick="setM(this, 1000)">1 000 F</button>
+            <button type="button" class="ab" onclick="setM(this, 2000)">2 000 F</button>
+            <button type="button" class="ab" onclick="setM(this, 5000)">5 000 F</button>
+            <button type="button" class="ab" onclick="setM(this, 10000)">10 000 F</button>
+            <button type="button" class="ab" onclick="setM(this, 25000)">25 000 F</button>
+            <button type="button" class="ab" onclick="setM(this, 50000)">50 000 F</button>
+          </div>
+          <input type="number" id="montant" placeholder="Ou tapez un montant libre..." min="100" required oninput="clearAb(); updInfo();">
+        </div>
+
+        <!-- ÉTAPE 3 : OPÉRATEUR -->
+        <div class="fg">
+          <label>③ Moyen de paiement</label>
+          <div class="pay-grid">
+            <div class="pb sel" id="pb-wave" onclick="selPay(this,'Wave','2250758684027','+225 07 58 68 40 27')">
+              <div class="op-logo"><img src="wave.png" alt="Wave"></div>
+              <div class="pn">Wave</div>
+              <div class="pnum">07 58 68 40 27</div>
+            </div>
+            <div class="pb" id="pb-orange" onclick="selPay(this,'Orange Money','2250758684027','+225 07 58 68 40 27')">
+              <div class="op-logo"><img src="orange.jpg" alt="Orange Money"></div>
+              <div class="pn">Orange Money</div>
+              <div class="pnum">07 58 68 40 27</div>
+            </div>
+            <div class="pb" id="pb-mtn" onclick="selPay(this,'MTN Money','2250555885006','+225 05 55 88 50 06')">
+              <div class="op-logo"><img src="mtn.png" alt="MTN Money"></div>
+              <div class="pn">MTN MoMo</div>
+              <div class="pnum">05 55 88 50 06</div>
+            </div>
+          </div>
+          <!-- Champs cachés mis à jour par selPay() -->
+          <input type="hidden" id="paiement"  value="Wave">
+          <input type="hidden" id="numPayWA"  value="2250758684027">
+          <input type="hidden" id="numPayAff" value="+225 07 58 68 40 27">
+        </div>
+
+        <!-- INSTRUCTION DYNAMIQUE -->
+        <div class="pay-info" id="payInfo">
+
+          <!-- WAVE (affiché par défaut) -->
+          <div id="info-wave">
+            📱 <strong style="color:#1B75BC">Wave</strong> — Envoyez
+            <span class="montant-affi" id="infoM-wave">votre montant</span>
+            au numéro <span class="num-affi">+225 07 58 68 40 27</span><br>
+            <div style="margin-top:10px;padding:10px 14px;background:rgba(27,117,188,.15);border:1px solid rgba(27,117,188,.4);border-radius:8px;font-size:.9em">
+              📲 En cliquant sur <strong>« Confirmer »</strong>, l'application <strong style="color:#1B75BC">Wave</strong> s'ouvrira automatiquement avec le montant pré-rempli.
+            </div>
+          </div>
+
+          <!-- ORANGE MONEY (caché par défaut) -->
+          <div id="info-orange" style="display:none">
+            📱 <strong style="color:#FF6600">Orange Money</strong> — Envoyez
+            <span class="montant-affi" id="infoM-orange">votre montant</span>
+            au numéro <span class="num-affi">+225 07 58 68 40 27</span><br>
+            <div style="margin-top:10px;padding:10px 14px;background:rgba(255,102,0,.15);border:1px solid rgba(255,102,0,.4);border-radius:8px;font-size:.9em">
+              📞 Veuillez composer le code USSD :<br>
+              <span style="font-size:1.4em;font-weight:700;color:#FF6600;letter-spacing:2px">*144#</span><br>
+              <small style="color:rgba(245,240,232,.55)">Transfert d'argent → Entrez le numéro et le montant</small>
+            </div>
+          </div>
+
+          <!-- MTN MONEY (caché par défaut) -->
+          <div id="info-mtn" style="display:none">
+            📱 <strong style="color:#FFCC00">MTN MoMo</strong> — Envoyez
+            <span class="montant-affi" id="infoM-mtn">votre montant</span>
+            au numéro <span class="num-affi">+225 05 55 88 50 06</span><br>
+            <div style="margin-top:10px;padding:10px 14px;background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.4);border-radius:8px;font-size:.9em">
+              📞 Veuillez composer le code USSD :<br>
+              <span style="font-size:1.4em;font-weight:700;color:#FFCC00;letter-spacing:2px">*133#</span><br>
+              <small style="color:rgba(245,240,232,.55)">Envoyer de l'argent → Entrez le numéro et le montant</small>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ÉTAPE 4 : IDENTITÉ -->
+        <div class="fr">
+          <div class="fg" style="margin:0"><label>Prénom</label><input type="text" id="prenom" placeholder="Votre prénom" required></div>
+          <div class="fg" style="margin:0"><label>Nom</label><input type="text" id="nom" placeholder="Votre nom" required></div>
+        </div>
+        <div class="fr">
+          <div class="fg" style="margin:0">
+            <label>Pays</label>
+            <select id="pays" required>
+              <option value="Côte d'Ivoire" selected>Côte d'Ivoire</option>
+            </select>
+          </div>
+          <div class="fg" style="margin:0">
+            <label>Ville</label>
+            <input type="text" id="ville" list="villes" placeholder="Votre ville">
+            <datalist id="villes"></datalist>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Référence de transaction <small style="color:rgba(245,240,232,.4);text-transform:none;letter-spacing:0">(optionnel)</small></label>
+          <input type="text" id="ref" placeholder="Ex: WAV-2026-XXXXX">
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;font-size:.84em;padding:16px">
+          ✝ Confirmer et envoyer mon don
+        </button>
+
+        <!-- RÉCAPITULATIF -->
+        <div class="sim-box" id="simBox"></div>
+      </form>
+    </div>
+
+    <!-- COLONNE DROITE -->
+    <div>
+      <div class="verse-side fade-up d1">
+        <blockquote>« Donnez, et il vous sera donné : on versera dans votre sein une bonne mesure, serrée, secouée et débordante. »</blockquote>
+        <cite>— Luc 6:38</cite>
+        <span class="bignum">1000</span>
+        <span class="bignuml">Disciples à former d'ici 2030</span>
+      </div>
+      <div class="why-card fade-up d2">
+        <h4>Vos dons financent :</h4>
+        <div class="why-row"><div class="wi">🏛️</div><div><div class="wt">Construction du temple</div><div class="ws">Agrandissement de l'espace d'adoration</div></div></div>
+        <div class="why-row"><div class="wi">📚</div><div><div class="wt">Formation des disciples</div><div class="ws">Matériel pédagogique et formations</div></div></div>
+        <div class="why-row"><div class="wi">🤝</div><div><div class="wt">Aide sociale</div><div class="ws">Soutien aux familles dans le besoin</div></div></div>
+        <div class="why-row"><div class="wi">🌍</div><div><div class="wt">Évangélisation</div><div class="ws">Atteindre les nations avec l'Évangile</div></div></div>
+      </div>
+      <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:20px;margin-top:18px;text-align:center" class="fade-up d3">
+        <p style="font-size:.84em;color:rgba(245,240,232,.7);margin-bottom:14px">Besoin d'aide pour votre don ?</p>
+        <a href="https://wa.me/2250172598091" target="_blank" class="btn btn-outline" style="width:100%;display:block;text-align:center">💬 Nous écrire sur WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div class="fb fade-up">
+      <img src="logo.jpg" alt="Logo Vase d'Honneur">
+      <h2>Vase d'Honneur</h2>
+      <span class="tag">Assemblée Bénie pour Conquérir</span>
+      <p>Une église évangélique à Toumodi, Côte d'Ivoire, dédiée à former des disciples de Christ.</p>
+      <div class="sr">
+        <a href="https://wa.me/2250172598091" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="#25D366"><path d="M380.9 97.1C339-15.2 185.7-23 105.1 59.2 25.2 141-3.4 317 75.3 398.1l-25.7 94.2 96.8-25.4C228.2 546 380.5 527.5 459.5 405.7c80.4-123.4 51.8-299.5-74.2-308.5z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61569014617996" target="_blank" class="sb"><svg width="16" height="18" viewBox="0 0 320 512" fill="white"><path d="M279.14 288l14.22-92.66h-88.91V127.28c0-25.35 12.42-50.06 52.24-50.06H293V6.26S259.66 0 225.36 0C141.09 0 89.09 54.42 89.09 153.67v42.67H0v92.66h89.09V512h107.21V288z"/></svg></a>
+        <a href="https://www.instagram.com/vasedehonneur" target="_blank" class="sb"><svg width="18" height="18" viewBox="0 0 448 512" fill="white"><path d="M224 202.66c-34.71 0-62.93 28.22-62.93 62.93s28.22 62.93 62.93 62.93 62.93-28.22 62.93-62.93-28.21-62.93-62.93-62.93zm194.95-40.55c-4.62-52.82-39.88-88.13-92.77-92.77C309.42 65.63 268.35 64 224 64s-85.42 1.63-102.18 5.34c-52.89 4.64-88.15 39.95-92.77 92.77C25.63 178.58 24 219.65 24 264s1.63 85.42 5.05 102.18c4.62 52.82 39.88 88.08 92.77 92.77C138.58 462.37 179.65 464 224 464s85.42-1.63 102.18-5.05c52.89-4.69 88.15-39.95 92.77-92.77C422.37 349.42 424 308.35 424 264s-1.63-85.42-5.05-102.89z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc fade-up d1">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a><a href="programmes.html">Programmes</a>
+      <a href="evenements.html">Événements</a><a href="dons.html">Faire un Don</a>
+      <a href="apropos.html">À propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="fc fade-up d2">
+      <h4>Nous trouver</h4>
+      <span>📍 Toumodi, Côte d'Ivoire</span><span>Quartier CEG</span>
+      <span>&nbsp;</span><span>📞 +225 07 06 02 37 38</span><span>📞 +225 01 72 79 24 89</span>
+    </div>
+    <div class="fc fade-up d3">
+      <h4>Horaires</h4>
+      <span>🕐 Dim. 07h30 — 1er Culte</span><span>🕐 Dim. 10h30 — 2ème Culte</span>
+      <span>🕐 Mer. 18h30 — Champions</span><span>🕐 Mar. 18h30 — Éden</span>
+      <div style="margin-top:18px"><a href="dons.html" class="btn btn-gold" style="font-size:.7em;padding:10px 20px">Soutenir ✦</a></div>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <span>© 2026 Vase d'Honneur — Assemblée Bénie pour Conquérir</span>
+    <span>Toumodi · Côte d'Ivoire · Fait avec ✝</span>
+  </div>
+</footer>
+
+<script>
+// ── ÉTAT GLOBAL ──
+let montantActuel = 0;
+let operateurWA   = '2250758684027'; // numéro WhatsApp selon opérateur
+
+// ── TYPE DE DON ──
+function selType(el, v) {
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('typeDon').value = v;
+  document.getElementById('sc1').classList.add('done');
+}
+
+// ── MONTANT RAPIDE ──
+function setM(btn, v) {
+  document.querySelectorAll('.ab').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  montantActuel = v;
+  document.getElementById('montant').value = v;
+  updInfo();
+  document.getElementById('sc2').classList.add('done');
+}
+
+// ── EFFACER SÉLECTION MONTANT ──
+function clearAb() {
+  document.querySelectorAll('.ab').forEach(b => b.classList.remove('sel'));
+  montantActuel = parseInt(document.getElementById('montant').value) || 0;
+}
+
+// ── MISE À JOUR AFFICHAGE INSTRUCTION ──
+function updInfo() {
+  const m = parseInt(document.getElementById('montant').value) || 0;
+  montantActuel = m;
+  const txt = m > 0 ? m.toLocaleString('fr-FR') + ' FCFA' : 'votre montant';
+  // Mettre à jour les 3 blocs
+  ['wave','orange','mtn'].forEach(op => {
+    const el = document.getElementById('infoM-' + op);
+    if (el) el.textContent = txt;
+  });
+  if (m > 0) document.getElementById('sc2').classList.add('done');
+}
+
+// ── SÉLECTION OPÉRATEUR ──
+function selPay(el, nom, waNum, affNum) {
+  document.querySelectorAll('.pb').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('paiement').value  = nom;
+  document.getElementById('numPayWA').value  = waNum;
+  document.getElementById('numPayAff').value = affNum;
+  operateurWA = waNum;
+
+  // Afficher le bon bloc d'instruction
+  document.getElementById('info-wave').style.display   = nom === 'Wave'         ? 'block' : 'none';
+  document.getElementById('info-orange').style.display = nom === 'Orange Money' ? 'block' : 'none';
+  document.getElementById('info-mtn').style.display    = nom === 'MTN Money'    ? 'block' : 'none';
+
+  // Mettre à jour le montant dans le bloc actif
+  updInfo();
+  document.getElementById('sc3').classList.add('done');
+}
+
+// ── SOUMISSION DU FORMULAIRE ──
+document.getElementById('donForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const pr = document.getElementById('prenom').value.trim();
+  const nm = document.getElementById('nom').value.trim();
+  const mt = parseInt(document.getElementById('montant').value) || 0;
+  const py = document.getElementById('paiement').value;
+  const nu = document.getElementById('numPayAff').value;
+  const wa = document.getElementById('numPayWA').value;
+  const ty = document.getElementById('typeDon').value;
+  const rf = document.getElementById('ref').value.trim();
+  const vi = document.getElementById('ville').value.trim();
+  const pa = document.getElementById('pays').value;
+
+  if (mt <= 0) {
+    alert('⚠️ Veuillez saisir un montant valide.');
+    return;
+  }
+
+  // Marquer étape 4
+  document.getElementById('sc4').classList.add('done');
+
+  // Afficher le récapitulatif
+  const box = document.getElementById('simBox');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div class="st">✦ Récapitulatif de votre don</div>
+    <strong>Donateur :</strong> ${pr} ${nm}<br>
+    <strong>Type :</strong> ${ty}<br>
+    <strong>Montant :</strong> <span style="color:#e8c96a;font-weight:700">${mt.toLocaleString('fr-FR')} FCFA</span><br>
+    <strong>Via :</strong> ${py} — ${nu}<br>
+    ${rf ? '<strong>Réf. transaction :</strong> ' + rf + '<br>' : ''}
+    ${vi ? '<strong>Ville :</strong> ' + vi + ', ' + pa + '<br>' : ''}
+    <br><span style="color:rgba(245,240,232,.6)">⏳ Ouverture de WhatsApp dans 3 secondes...</span>
+  `;
+
+  // Composer le message WhatsApp
+  const msg = encodeURIComponent(
+    `Bonjour Vase d'Honneur 🙏\n\n` +
+    `*Don reçu — ${ty}*\n` +
+    `• Montant : ${mt.toLocaleString('fr-FR')} FCFA\n` +
+    `• Opérateur : ${py}\n` +
+    `• Nom : ${pr} ${nm}\n` +
+    (vi ? `• Ville : ${vi}, ${pa}\n` : '') +
+    (rf ? `• Réf. transaction : ${rf}\n` : '') +
+    `\nQue Dieu vous bénisse ! ✝`
+  );
+
+  // Redirection selon l'opérateur choisi
+  setTimeout(() => {
+
+    if (py === 'Wave') {
+      // WAVE : deep link qui ouvre directement l'application Wave sur mobile
+      // Format officiel : wave://send?phone=+225XXXXXXXX&amount=MONTANT&note=...
+      const wavePhone = encodeURIComponent('+2250758684027');
+      const waveNote  = encodeURIComponent("Don " + ty + " - Vase d'Honneur - " + pr + " " + nm);
+      const waveLink  = "wave://send?phone=" + wavePhone + "&amount=" + mt + "&note=" + waveNote;
+
+      // Tenter d'ouvrir Wave
+      window.location.href = waveLink;
+
+      box.innerHTML = `
+        <div class="st">✅ Paiement Wave initié !</div>
+        L'application <strong style="color:#1B75BC">Wave</strong> devrait s'ouvrir automatiquement.<br>
+        Montant pré-rempli : <strong style="color:#e8c96a">${mt.toLocaleString('fr-FR')} FCFA</strong><br>
+        <small style="color:rgba(245,240,232,.5)">Validez dans Wave, puis revenez confirmer.</small><br><br>
+        <small>Wave non installé ? <a href="https://wa.me/${wa}?text=${msg}" target="_blank" style="color:#c9a84c;font-weight:600;text-decoration:underline">Confirmer via WhatsApp →</a></small>
+      `;
+
+    } else {
+      // ORANGE MONEY / MTN : ouvrir WhatsApp avec message pré-rempli
+      window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
+      box.innerHTML = `
+        <div class="st">✅ Don enregistré !</div>
+        Merci <strong>${pr}</strong> pour votre générosité.<br>
+        Envoyez <strong style="color:#e8c96a">${mt.toLocaleString('fr-FR')} FCFA</strong>
+        via <strong>${py}</strong> au <strong>${nu}</strong><br>
+        puis confirmez sur WhatsApp qui vient de s'ouvrir.<br>
+        <small style="color:rgba(245,240,232,.5)">Que Dieu vous bénisse abondamment ! ✝</small>
+      `;
+    }
+
+  }, 2000);
+});
+
+// ── CHARGEMENT PAYS (avec fallback) ──
+fetch('https://restcountries.com/v3.1/all?fields=name')
+  .then(r => r.json())
+  .then(data => {
+    const s = document.getElementById('pays');
+    s.innerHTML = '';
+    data.sort((a,b) => a.name.common.localeCompare(b.name.common))
+        .forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.name.common;
+          o.textContent = c.name.common;
+          if (c.name.common === "Côte d'Ivoire") o.selected = true;
+          s.appendChild(o);
+        });
+  })
+  .catch(() => {
+    // Fallback : liste manuelle des pays principaux
+    const pays = ["Côte d'Ivoire","Sénégal","Mali","Burkina Faso","Ghana","Togo","Bénin","Niger","Cameroun","Congo","France","Belgique","Suisse","Canada","USA","Autres"];
+    const s = document.getElementById('pays');
+    s.innerHTML = '';
+    pays.forEach((p, i) => {
+      const o = document.createElement('option');
+      o.value = p; o.textContent = p;
+      if (i === 0) o.selected = true;
+      s.appendChild(o);
+    });
+  });
+
+// ── AUTOCOMPLÉTION VILLES ──
+document.getElementById('ville').addEventListener('input', function() {
+  if (this.value.length < 3) return;
+  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(this.value)}&count=6&language=fr`)
+    .then(r => r.json())
+    .then(d => {
+      const dl = document.getElementById('villes');
+      dl.innerHTML = '';
+      if (!d.results) return;
+      d.results.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c.name + (c.country ? ', ' + c.country : '');
+        dl.appendChild(o);
+      });
+    })
+    .catch(() => {}); // silencieux si pas de réseau
+});
+
+// ── ANIMATIONS SCROLL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

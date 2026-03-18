@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Vase d'Honneur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ══ RESET ══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; overflow-x: hidden; }
+body { font-family: 'Jost', sans-serif; background: #061a10; color: #f5f0e8; line-height: 1.7; min-height: 100vh; }
+::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: #061a10; } ::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+
+/* ══ BOUTONS / FORMULAIRES ══ */
+.btn { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.76em; letter-spacing: 2px; text-transform: uppercase; padding: 13px 30px; border-radius: 50px; border: none; cursor: pointer; text-decoration: none; transition: all 0.35s; }
+.btn-gold { background: linear-gradient(135deg,#c9a84c,#e8c96a); color: #061a10; box-shadow: 0 4px 22px rgba(201,168,76,0.4); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(201,168,76,0.65); }
+.btn-outline { background: transparent; color: #c9a84c; border: 1.5px solid #c9a84c; }
+.btn-outline:hover { background: #c9a84c; color: #061a10; }
+.fg { margin-bottom: 18px; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.fg label { display: block; font-size: 0.74em; letter-spacing: 1.5px; text-transform: uppercase; color: #c9a84c; margin-bottom: 7px; font-weight: 500; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.22); border-radius: 8px; color: #f5f0e8; font-family: 'Jost', sans-serif; font-size: 0.88em; transition: border-color 0.3s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: #c9a84c; background: rgba(201,168,76,0.06); }
+.fg select option { background: #0a2818; }
+.fg textarea { resize: vertical; min-height: 80px; }
+
+/* ══ LOGIN PAGE ══ */
+#loginPage { display: flex; flex-direction: column; min-height: 100vh; }
+.login-header { background: linear-gradient(135deg,#061a10,#0a2818); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(201,168,76,0.25); }
+.login-header img { height: 56px; width: 56px; object-fit: cover; border-radius: 8px; }
+.login-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.8em; color: #c9a84c; letter-spacing: 3px; }
+.login-header p { font-size: 0.7em; color: rgba(245,240,232,0.6); letter-spacing: 2px; text-transform: uppercase; }
+.login-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.07), transparent 60%); }
+.login-box { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,0.3); border-radius: 24px; padding: 50px 45px; width: 100%; max-width: 420px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+.login-logo { text-align: center; margin-bottom: 28px; }
+.login-logo img { height: 80px; width: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; filter: drop-shadow(0 0 12px rgba(201,168,76,0.5)); }
+.login-logo h2 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.8em; font-weight: 700; margin-bottom: 4px; letter-spacing: 2px; }
+.login-logo p { font-size: 0.72em; color: rgba(245,240,232,0.6); letter-spacing: 2px; text-transform: uppercase; }
+.login-badge { display: inline-block; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: #c9a84c; font-size: 0.7em; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 28px; }
+.login-err { background: rgba(220,50,50,0.12); border: 1px solid rgba(220,50,50,0.35); border-radius: 8px; padding: 12px 16px; font-size: 0.85em; color: #ff8080; margin-bottom: 16px; display: none; }
+
+/* ══ ADMIN PANEL ══ */
+#adminPanel { display: none; min-height: 100vh; flex-direction: column; }
+#adminPanel.visible { display: flex; }
+
+.adm-hdr { width: 100%; background: linear-gradient(135deg,#061a10,#0a2818); padding: 13px 30px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(201,168,76,0.2); position: sticky; top: 0; z-index: 100; }
+.adm-hdr-l { display: flex; align-items: center; gap: 14px; }
+.adm-hdr-l img { height: 44px; width: 44px; object-fit: cover; border-radius: 7px; }
+.adm-hdr-l h1 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.4em; font-weight: 700; letter-spacing: 2px; }
+.adm-hdr-r { display: flex; align-items: center; gap: 16px; }
+.adm-user { font-size: 0.8em; color: rgba(245,240,232,0.7); }
+.adm-user strong { color: #c9a84c; }
+.logout-btn { background: transparent; border: 1px solid rgba(201,168,76,0.35); color: #c9a84c; font-family: 'Jost', sans-serif; font-size: 0.72em; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 18px; border-radius: 6px; cursor: pointer; transition: all 0.3s; }
+.logout-btn:hover { background: rgba(201,168,76,0.12); }
+
+.adm-body { display: flex; flex: 1; min-height: 0; }
+
+/* SIDEBAR */
+.sidebar { width: 230px; min-width: 230px; background: #0a2818; border-right: 1px solid rgba(201,168,76,0.1); padding: 20px 0; display: flex; flex-direction: column; gap: 4px; }
+.sb-section { padding: 0 12px; }
+.sb-lbl { font-size: 0.62em; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(201,168,76,0.4); padding: 14px 10px 5px; display: block; }
+.sb-btn { display: flex; align-items: center; gap: 10px; width: 100%; background: transparent; border: none; color: rgba(245,240,232,0.6); font-family: 'Jost', sans-serif; font-size: 0.82em; padding: 11px 12px; border-radius: 8px; cursor: pointer; transition: all 0.3s; text-align: left; text-decoration: none; }
+.sb-btn:hover { background: rgba(201,168,76,0.1); color: #f5f0e8; }
+.sb-btn.active { background: linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.06)); color: #e8c96a; border-left: 2px solid #c9a84c; }
+.sb-btn .ico { font-size: 1.1em; min-width: 20px; }
+.sb-spacer { flex: 1; }
+
+/* CONTENU PRINCIPAL */
+.adm-content { flex: 1; padding: 35px 40px; overflow-y: auto; }
+.sec { display: none; }
+.sec.show { display: block; }
+.adm-title { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 2em; font-weight: 600; margin-bottom: 6px; letter-spacing: 2px; }
+.adm-sub { font-size: 0.75em; color: rgba(245,240,232,0.6); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 35px; padding-bottom: 16px; border-bottom: 1px solid rgba(201,168,76,0.1); }
+
+/* KPIs */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 38px; }
+.kpi { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,0.18); border-radius: 14px; padding: 24px 20px; transition: all 0.3s; cursor: default; }
+.kpi:hover { border-color: #c9a84c; box-shadow: 0 0 25px rgba(201,168,76,0.2); }
+.kpi .kn { font-family: 'Cormorant Garamond', serif; font-size: 2.4em; font-weight: 700; color: #c9a84c; display: block; line-height: 1; margin-bottom: 6px; }
+.kpi .kl { font-size: 0.7em; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.6); }
+.kpi .kt { font-size: 0.74em; color: #5ee65e; margin-top: 7px; display: block; }
+
+/* TABLEAUX */
+.tbl-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid rgba(201,168,76,0.13); }
+table { width: 100%; border-collapse: collapse; font-size: 0.84em; }
+th { background: linear-gradient(135deg,#0f3d20,#0a2818); color: #c9a84c; font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 1px; padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(201,168,76,0.2); }
+td { padding: 13px 16px; border-bottom: 1px solid rgba(201,168,76,0.07); color: rgba(245,240,232,0.65); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(201,168,76,0.06); color: #f5f0e8; }
+.badge { display: inline-block; font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.bg { background: rgba(94,230,94,0.12); color: #5ee65e; border: 1px solid rgba(94,230,94,0.25); }
+.bo { background: rgba(201,168,76,0.12); color: #e8c96a; border: 1px solid rgba(201,168,76,0.25); }
+.bb { background: rgba(100,180,255,0.1); color: #80c8ff; border: 1px solid rgba(100,180,255,0.2); }
+
+/* FORM PANEL */
+.form-panel { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,0.2); border-radius: 14px; padding: 30px 35px; max-width: 700px; }
+.form-panel h3 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.4em; margin-bottom: 20px; }
+
+/* SETTINGS */
+.set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.set-card { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,0.18); border-radius: 14px; padding: 26px; }
+.set-card h3 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.15em; margin-bottom: 16px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(201,168,76,0.07); }
+.set-row:last-child { border: none; }
+.set-row label { font-size: 0.84em; color: rgba(245,240,232,0.65); }
+.toggle { position: relative; width: 44px; height: 24px; cursor: pointer; display: inline-block; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.tslider { position: absolute; inset: 0; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.25); border-radius: 12px; transition: all 0.3s; }
+.tslider::before { content: ''; position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: transform 0.3s; }
+.toggle input:checked + .tslider { background: #c9a84c; border-color: #c9a84c; }
+.toggle input:checked + .tslider::before { transform: translateX(20px); }
+.mdp-msg { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 0.85em; }
+
+/* CHARTS MINI */
+.stat-row { display: flex; gap: 16px; margin-bottom: 35px; flex-wrap: wrap; }
+.stat-chart { background: linear-gradient(145deg,#0a2818,#061a10); border: 1px solid rgba(201,168,76,0.18); border-radius: 14px; padding: 22px 24px; flex: 1; min-width: 200px; }
+.stat-chart h4 { font-family: 'Cormorant Garamond', serif; color: #c9a84c; font-size: 1.1em; margin-bottom: 16px; }
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-item { display: flex; align-items: center; gap: 10px; font-size: 0.8em; }
+.bar-label { width: 90px; color: rgba(245,240,232,0.65); flex-shrink: 0; }
+.bar-track { flex: 1; height: 8px; background: rgba(201,168,76,0.1); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg,#c9a84c,#e8c96a); border-radius: 4px; transition: width 1s ease; }
+.bar-val { width: 60px; text-align: right; color: #c9a84c; font-weight: 600; flex-shrink: 0; }
+
+@media(max-width:900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } .set-grid { grid-template-columns: 1fr; } }
+@media(max-width:700px) { .adm-body { flex-direction: column; } .sidebar { width: 100%; min-width: auto; flex-direction: row; flex-wrap: wrap; padding: 6px; border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); } .sb-lbl { display: none; } .adm-content { padding: 22px 16px; } .fr { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE LOGIN ═══════════════════════════ -->
+<div id="loginPage">
+  <div class="login-header">
+    <img src="logo.jpg" alt="Vase d'Honneur">
+    <div style="text-align:center;flex:1">
+      <h1>Vase d'Honneur</h1>
+      <p>Assemblée Bénie pour Conquérir</p>
+    </div>
+    <div style="width:56px"></div>
+  </div>
+  <div class="login-body">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="logo.jpg" alt="Logo">
+        <h2>Administration</h2>
+        <p>Espace sécurisé réservé</p>
+      </div>
+      <div style="text-align:center;margin-bottom:26px">
+        <span class="login-badge">🔐 Accès restreint</span>
+      </div>
+      <div class="login-err" id="loginErr">❌ Identifiants incorrects. Veuillez réessayer.</div>
+      <form id="loginForm">
+        <div class="fg">
+          <label>Nom d'utilisateur</label>
+          <input type="text" id="loginUser" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="fg">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;font-size:.82em;padding:15px">
+          Se connecter
+        </button>
+      </form>
+      <p style="text-align:center;margin-top:20px;font-size:.75em;color:rgba(245,240,232,.3)">
+        Retour : <a href="index.html" style="color:#c9a84c;text-decoration:none">Accueil du site</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PANNEAU ADMIN ═══════════════════════════ -->
+<div id="adminPanel">
+
+  <!-- HEADER ADMIN -->
+  <div class="adm-hdr">
+    <div class="adm-hdr-l">
+      <img src="logo.jpg" alt="Logo">
+      <h1>Administration</h1>
+    </div>
+    <div class="adm-hdr-r">
+      <span class="adm-user">Connecté : <strong id="aUser">—</strong></span>
+      <button class="logout-btn" onclick="logout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- CORPS : sidebar + contenu -->
+  <div class="adm-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-section">
+        <span class="sb-lbl">Dashboard</span>
+        <button class="sb-btn active" onclick="showSec('dashboard',this)">
+          <span class="ico">📊</span> Vue d'ensemble
+        </button>
+      </div>
+      <div class="sb-section">
+        <span class="sb-lbl">Gestion</span>
+        <button class="sb-btn" onclick="showSec('dons',this)"><span class="ico">💰</span> Dons reçus</button>
+        <button class="sb-btn" onclick="showSec('prieres',this)"><span class="ico">🙏</span> Demandes de prière</button>
+        <button class="sb-btn" onclick="showSec('newsletter',this)"><span class="ico">📩</span> Newsletter</button>
+        <button class="sb-btn" onclick="showSec('evenements',this)"><span class="ico">📅</span> Événements</button>
+      </div>
+      <div class="sb-section">
+        <span class="sb-lbl">Compte</span>
+        <button class="sb-btn" onclick="showSec('parametres',this)"><span class="ico">⚙️</span> Paramètres</button>
+        <button class="sb-btn" onclick="showSec('mdp',this)"><span class="ico">🔐</span> Mot de passe</button>
+      </div>
+      <div class="sb-spacer"></div>
+      <div class="sb-section">
+        <a href="index.html" class="sb-btn"><span class="ico">🌐</span> Voir le site</a>
+      </div>
+    </aside>
+
+    <!-- CONTENU -->
+    <main class="adm-content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="sec show" id="sec-dashboard">
+        <h2 class="adm-title">Tableau de bord</h2>
+        <p class="adm-sub">Vue d'ensemble — Mars 2026</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kn">24</span>
+            <span class="kl">Dons ce mois</span>
+            <span class="kt">↑ +8 vs mois dernier</span>
+          </div>
+          <div class="kpi">
+            <span class="kn">152 500</span>
+            <span class="kl">FCFA collectés</span>
+            <span class="kt">↑ +32 000 FCFA</span>
+          </div>
+          <div class="kpi">
+            <span class="kn">7</span>
+            <span class="kl">Demandes de prière</span>
+            <span class="kt">→ Stable</span>
+          </div>
+          <div class="kpi">
+            <span class="kn">43</span>
+            <span class="kl">Inscrits Newsletter</span>
+            <span class="kt">↑ +6 nouveaux</span>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-chart">
+            <h4>Dons par type</h4>
+            <div class="bar-list">
+              <div class="bar-item"><span class="bar-label">Dîme</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-val">72 500 F</span></div>
+              <div class="bar-item"><span class="bar-label">Offrande</span><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><span class="bar-val">45 000 F</span></div>
+              <div class="bar-item"><span class="bar-label">Construction</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bar-val">25 000 F</span></div>
+              <div class="bar-item"><span class="bar-label">Aide Sociale</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-val">10 000 F</span></div>
+            </div>
+          </div>
+          <div class="stat-chart">
+            <h4>Dons par opérateur</h4>
+            <div class="bar-list">
+              <div class="bar-item"><span class="bar-label">Wave</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-val">13 dons</span></div>
+              <div class="bar-item"><span class="bar-label">Orange Money</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="bar-val">7 dons</span></div>
+              <div class="bar-item"><span class="bar-label">MTN Money</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-val">4 dons</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Cormorant Garamond',serif;color:#c9a84c;font-size:1.35em;margin-bottom:14px">Derniers dons reçus</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Donateur</th><th>Type</th><th>Montant</th><th>Via</th><th>Date</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Kouamé Jean</td><td>Dîme</td><td><strong style="color:#c9a84c">15 000 F</strong></td><td>Wave</td><td>12/03/2026</td><td><span class="badge bg">Confirmé</span></td></tr>
+              <tr><td>Adjoua Marie</td><td>Offrande</td><td><strong style="color:#c9a84c">5 000 F</strong></td><td>Orange Money</td><td>11/03/2026</td><td><span class="badge bg">Confirmé</span></td></tr>
+              <tr><td>Bamba Seydou</td><td>Construction</td><td><strong style="color:#c9a84c">25 000 F</strong></td><td>MTN Money</td><td>10/03/2026</td><td><span class="badge bo">En attente</span></td></tr>
+              <tr><td>Kone Fatima</td><td>Aide Sociale</td><td><strong style="color:#c9a84c">10 000 F</strong></td><td>Wave</td><td>09/03/2026</td><td><span class="badge bg">Confirmé</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── DONS ── -->
+      <div class="sec" id="sec-dons">
+        <h2 class="adm-title">Gestion des Dons</h2>
+        <p class="adm-sub">Historique complet des offrandes reçues</p>
+        <div style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+          <select class="fg" style="margin:0;padding:9px 14px;background:#0a2818;border:1px solid rgba(201,168,76,.25);color:#f5f0e8;border-radius:8px;font-family:'Jost',sans-serif;font-size:.83em">
+            <option>Tous les types</option><option>Dîme</option><option>Offrande</option><option>Construction</option><option>Aide Sociale</option>
+          </select>
+          <select style="padding:9px 14px;background:#0a2818;border:1px solid rgba(201,168,76,.25);color:#f5f0e8;border-radius:8px;font-family:'Jost',sans-serif;font-size:.83em">
+            <option>Mars 2026</option><option>Février 2026</option><option>Janvier 2026</option>
+          </select>
+          <button class="btn btn-outline" style="font-size:.72em;padding:9px 18px" onclick="alert('Export CSV en cours...')">Exporter CSV</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Donateur</th><th>Type</th><th>Montant</th><th>Moyen</th><th>Ville</th><th>Date</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>#024</td><td>Kouamé Jean</td><td>Dîme</td><td><strong style="color:#c9a84c">15 000 F</strong></td><td>Wave</td><td>Toumodi</td><td>12/03/2026</td><td><span class="badge bg">✓</span></td></tr>
+              <tr><td>#023</td><td>Adjoua Marie</td><td>Offrande</td><td><strong style="color:#c9a84c">5 000 F</strong></td><td>Orange Money</td><td>Abidjan</td><td>11/03/2026</td><td><span class="badge bg">✓</span></td></tr>
+              <tr><td>#022</td><td>Bamba Seydou</td><td>Construction</td><td><strong style="color:#c9a84c">25 000 F</strong></td><td>MTN</td><td>Yamoussoukro</td><td>10/03/2026</td><td><span class="badge bo">⏳</span></td></tr>
+              <tr><td>#021</td><td>Kone Fatima</td><td>Aide Sociale</td><td><strong style="color:#c9a84c">10 000 F</strong></td><td>Wave</td><td>Toumodi</td><td>09/03/2026</td><td><span class="badge bg">✓</span></td></tr>
+              <tr><td>#020</td><td>Yao Ernest</td><td>Dîme</td><td><strong style="color:#c9a84c">20 000 F</strong></td><td>Orange Money</td><td>Divo</td><td>08/03/2026</td><td><span class="badge bg">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;padding:13px 18px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22);border-radius:8px;font-size:.84em">
+          <strong style="color:#c9a84c">Total Mars 2026 :</strong> 152 500 FCFA — 24 dons
+        </div>
+      </div>
+
+      <!-- ── PRIÈRES ── -->
+      <div class="sec" id="sec-prieres">
+        <h2 class="adm-title">Demandes de Prière</h2>
+        <p class="adm-sub">Intercédez pour vos membres</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nom</th><th>Email</th><th>Demande</th><th>Date</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Aya Christelle</td><td>aya@mail.com</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Guérison pour ma mère malade...</td><td>12/03/2026</td><td><span class="badge bo">Non traité</span></td></tr>
+              <tr><td>Konan Patrick</td><td>konan@mail.com</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Grâce pour trouver un emploi...</td><td>10/03/2026</td><td><span class="badge bg">Prié ✓</span></td></tr>
+              <tr><td>Dabo Salimata</td><td>—</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Restauration de mon mariage...</td><td>08/03/2026</td><td><span class="badge bg">Prié ✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── NEWSLETTER ── -->
+      <div class="sec" id="sec-newsletter">
+        <h2 class="adm-title">Newsletter</h2>
+        <p class="adm-sub">Gérez vos abonnés — 43 inscrits</p>
+        <div style="display:flex;gap:12px;margin-bottom:18px">
+          <button class="btn btn-gold" style="font-size:.72em;padding:10px 20px" onclick="alert('Compositeur à venir...')">Envoyer une newsletter</button>
+          <button class="btn btn-outline" style="font-size:.72em;padding:10px 20px" onclick="alert('Export en cours...')">Exporter la liste</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nom</th><th>Email</th><th>Inscrit le</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Kouassi Théodore</td><td>theo@mail.com</td><td>05/03/2026</td><td><span class="badge bg">Actif</span></td></tr>
+              <tr><td>N'Guessan Rose</td><td>rose@mail.com</td><td>02/03/2026</td><td><span class="badge bg">Actif</span></td></tr>
+              <tr><td>Traoré Ibrahim</td><td>ibrahim@mail.com</td><td>28/02/2026</td><td><span class="badge bg">Actif</span></td></tr>
+              <tr><td>Brou Emmanuel</td><td>emma@mail.com</td><td>25/02/2026</td><td><span class="badge bb">Inactif</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── ÉVÉNEMENTS ── -->
+      <div class="sec" id="sec-evenements">
+        <h2 class="adm-title">Gestion des Événements</h2>
+        <p class="adm-sub">Ajoutez et gérez les événements du site</p>
+        <div class="form-panel">
+          <h3>Ajouter un événement</h3>
+          <form onsubmit="addEvt(event)">
+            <div class="fg"><label>Titre</label><input type="text" placeholder="Ex: Soirée de Louange" required></div>
+            <div class="fr">
+              <div class="fg" style="margin:0"><label>Date</label><input type="date" required></div>
+              <div class="fg" style="margin:0"><label>Heure</label><input type="time" required></div>
+            </div>
+            <div class="fg"><label>Thème</label><input type="text" placeholder="Thème de l'événement"></div>
+            <div class="fg"><label>Description</label><textarea placeholder="Décrivez l'événement..."></textarea></div>
+            <button type="submit" class="btn btn-gold" style="font-size:.77em;padding:12px 26px">Publier l'événement</button>
+            <div id="evtOk" style="display:none;margin-top:12px;padding:12px 16px;background:rgba(94,230,94,.1);border:1px solid rgba(94,230,94,.28);border-radius:8px;font-size:.84em;color:#5ee65e">✅ Événement publié !</div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ── PARAMÈTRES ── -->
+      <div class="sec" id="sec-parametres">
+        <h2 class="adm-title">Paramètres</h2>
+        <p class="adm-sub">Configuration générale</p>
+        <div class="set-grid">
+          <div class="set-card">
+            <h3>Notifications email</h3>
+            <div class="set-row"><label>Nouveaux dons</label><label class="toggle"><input type="checkbox" checked><span class="tslider"></span></label></div>
+            <div class="set-row"><label>Demandes de prière</label><label class="toggle"><input type="checkbox" checked><span class="tslider"></span></label></div>
+            <div class="set-row"><label>Nouveaux inscrits</label><label class="toggle"><input type="checkbox"><span class="tslider"></span></label></div>
+          </div>
+          <div class="set-card">
+            <h3>Affichage du site</h3>
+            <div class="set-row"><label>Section Dons</label><label class="toggle"><input type="checkbox" checked><span class="tslider"></span></label></div>
+            <div class="set-row"><label>Formulaire de prière</label><label class="toggle"><input type="checkbox" checked><span class="tslider"></span></label></div>
+            <div class="set-row"><label>Newsletter</label><label class="toggle"><input type="checkbox" checked><span class="tslider"></span></label></div>
+          </div>
+          <div class="set-card" style="grid-column:span 2">
+            <h3>Informations de l'église</h3>
+            <div class="fr">
+              <div class="fg" style="margin:0"><label>Nom</label><input type="text" value="Vase d'Honneur"></div>
+              <div class="fg" style="margin:0"><label>Sous-titre</label><input type="text" value="Assemblée Bénie pour Conquérir"></div>
+            </div>
+            <div class="fr">
+              <div class="fg" style="margin:0"><label>Téléphone 1</label><input type="text" value="+225 07 06 02 37 38"></div>
+              <div class="fg" style="margin:0"><label>Téléphone 2</label><input type="text" value="+225 01 72 79 24 89"></div>
+            </div>
+            <div class="fg"><label>Adresse</label><input type="text" value="Toumodi, Quartier CEG, Côte d'Ivoire"></div>
+            <button class="btn btn-gold" style="font-size:.75em;padding:12px 24px" onclick="alert('✅ Paramètres sauvegardés !')">Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MOT DE PASSE ── -->
+      <div class="sec" id="sec-mdp">
+        <h2 class="adm-title">Mot de passe</h2>
+        <p class="adm-sub">Modifier le mot de passe administrateur</p>
+        <div class="form-panel" style="max-width:440px">
+          <h3>Changer le mot de passe</h3>
+          <form onsubmit="changeMdp(event)">
+            <div class="fg"><label>Mot de passe actuel</label><input type="password" id="oldP" required></div>
+            <div class="fg"><label>Nouveau mot de passe</label><input type="password" id="newP" required minlength="6"></div>
+            <div class="fg"><label>Confirmer le nouveau</label><input type="password" id="confP" required></div>
+            <button type="submit" class="btn btn-gold" style="font-size:.77em;padding:12px 26px">Modifier</button>
+            <div class="mdp-msg" id="mdpMsg"></div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  const CREDS = { admin: 'admin2026' };
+  let currentUser = null;
+
+  // ── CONNEXION ──
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value;
+
+    if (CREDS[u] && CREDS[u] === p) {
+      currentUser = u;
+      document.getElementById('aUser').textContent = u;
+
+      // Cacher login, montrer admin
+      document.getElementById('loginPage').style.display = 'none';
+      const panel = document.getElementById('adminPanel');
+      panel.style.display = 'flex';
+      panel.style.flexDirection = 'column';
+      panel.style.minHeight = '100vh';
+
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+      document.getElementById('loginPass').value = '';
+    }
+  });
+
+  // ── DÉCONNEXION ──
+  function logout() {
+    if (!confirm('Voulez-vous vraiment vous déconnecter ?')) return;
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginForm').reset();
+    document.getElementById('loginErr').style.display = 'none';
+    currentUser = null;
+  }
+
+  // ── NAVIGATION SIDEBAR ──
+  function showSec(id, btn) {
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('show'));
+    document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('show');
+    btn.classList.add('active');
+  }
+
+  // ── AJOUTER ÉVÉNEMENT ──
+  function addEvt(e) {
+    e.preventDefault();
+    const ok = document.getElementById('evtOk');
+    ok.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => ok.style.display = 'none', 3500);
+  }
+
+  // ── CHANGER MOT DE PASSE ──
+  function changeMdp(e) {
+    e.preventDefault();
+    const old  = document.getElementById('oldP').value;
+    const nw   = document.getElementById('newP').value;
+    const cf   = document.getElementById('confP').value;
+    const msg  = document.getElementById('mdpMsg');
+
+    if (!CREDS[currentUser] || CREDS[currentUser] !== old) {
+      msg.style.cssText = 'display:block;background:rgba(220,50,50,.1);border:1px solid rgba(220,50,50,.3);color:#ff8080';
+      msg.textContent = '❌ Mot de passe actuel incorrect.';
+      return;
+    }
+    if (nw !== cf) {
+      msg.style.cssText = 'display:block;background:rgba(220,50,50,.1);border:1px solid rgba(220,50,50,.3);color:#ff8080';
+      msg.textContent = '❌ Les nouveaux mots de passe ne correspondent pas.';
+      return;
+    }
+    CREDS[currentUser] = nw;
+    msg.style.cssText = 'display:block;background:rgba(94,230,94,.1);border:1px solid rgba(94,230,94,.28);color:#5ee65e';
+    msg.textContent = '✅ Mot de passe modifié avec succès !';
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
